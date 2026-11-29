@@ -1,0 +1,8 @@
+import {applyLanguage,getLanguage,setLanguage,translate} from '../core/i18n.js';
+let lang=await getLanguage(),current={busy:false,done:0,total:0},error='';const $=id=>document.getElementById(id);const t=k=>translate(lang,k);
+function render(){applyLanguage(lang);document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=current.busy);$('progress').hidden=!current.busy;$('status').textContent=t('busy')+(current.total?` ${current.done}/${current.total}`:'');if(current.total){$('bar').max=current.total;$('bar').value=current.done;}else $('bar').removeAttribute('value');$('error').hidden=!error;$('error').textContent=error?t(error):'';}
+$('lang').onclick=async()=>{lang=lang==='ar'?'en':'ar';await setLanguage(lang);render();};
+$('cancel').onclick=async()=>{await chrome.runtime.sendMessage({type:'cancel'}).catch(()=>{});};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=async()=>{if(current.busy)return;error='';current={busy:true,done:0,total:0};render();try{const r=await chrome.runtime.sendMessage({type:'capture',mode:b.dataset.mode});if(!r?.ok)throw new Error(r?.error||'captureFailed');}catch(e){current.busy=false;error=e.message;render();}});
+chrome.runtime.onMessage.addListener(msg=>{if(msg.type==='progress'){current={busy:true,done:msg.done,total:msg.total};}else if(msg.type==='finished'){current.busy=false;window.close();}else if(msg.type==='captureError'){current.busy=false;error=msg.message;}else return;render();});
+try{current=await chrome.runtime.sendMessage({type:'status'});const r=await chrome.storage.session.get('lastError');error=current.busy?'':r.lastError||'';}catch{error='captureFailed';}render();

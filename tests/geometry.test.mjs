@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {dimensions,tilePlan,tileMapping,cropRect,pointAt,pdfSlices,LIMITS} from '../core/geometry.js';
+test('native resolution passes unchanged',()=>assert.deepEqual(dimensions(3840,2160),{w:3840,h:2160}));
+for(const [w,h] of [[0,1],[1.2,3],[30001,1],[10000,10000],[-5,10],[Infinity,4]])test(`size rejected ${w} x ${h}`,()=>assert.throws(()=>dimensions(w,h),/sizeLimit/));
+test('tile plan covers page, bottom and right use overlapped scrolling',()=>{const p=tilePlan(1010,1250,800,600);assert.equal(p.length,6);assert.deepEqual(p.at(-1),{x:800,y:1200,w:210,h:50,scrollX:210,scrollY:650});assert.equal(p.reduce((s,t)=>s+t.w*t.h,0),1010*1250);});
+test('large tile count rejects before allocation',()=>assert.throws(()=>tilePlan(10000,10000,50,50),/sizeLimit/));
+test('fractional device pixel ratio maps adjacent tile boundaries without gaps',()=>{let p=tilePlan(1001,1501,700,500);const m=t=>({x:t.scrollX,y:t.scrollY,vw:700,vh:500});const a=p.map(t=>tileMapping(t,m(t),1.25,1.25));assert.equal(a[0].left+a[0].w,a[1].left);assert.equal(a[0].top+a[0].h,a[2].top);assert.equal(a.at(-1).top+a.at(-1).h,Math.round(1501*1.25));});
+test('bad scroll position rejects instead of stitching wrong pixels',()=>assert.throws(()=>tileMapping({x:0,y:0,w:100,h:100},{x:5,y:0,vw:100,vh:100},1,1),/captureChanged/));
+test('crop clamps and supports dragging in reverse',()=>assert.deepEqual(cropRect({x:110,y:90},{x:-3,y:2.4},100,80),{x:0,y:2,w:100,h:78}));
+test('zoomed pointer maps to original pixels',()=>assert.deepEqual(pointAt(60,45,{left:10,top:20,width:100,height:50},2000,1000),{x:1000,y:500}));
+test('tall PDF slices are contiguous',()=>{const l=pdfSlices(1000,5000);assert.equal(l.pw,595);assert.ok(l.slices.length>1);assert.equal(l.slices.reduce((s,x)=>s+x.h,0),5000);l.slices.forEach((x,i)=>{if(i)assert.equal(x.y,l.slices[i-1].y+l.slices[i-1].h);assert.ok(x.h*l.innerW/1000<=l.innerH);});});
+test('wide PDF fits one landscape page',()=>{const l=pdfSlices(1920,1080);assert.equal(l.pw,842);assert.equal(l.slices.length,1);});
+test('absurd PDF page count fails safely',()=>assert.throws(()=>pdfSlices(1,10000),/sizeLimit/));

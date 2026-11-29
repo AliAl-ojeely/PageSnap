@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {History} from '../core/history.js';
+test('crop resize rotate and undo redo restore dimensions',()=>{const h=new History(800,600);h.add({type:'crop',x:10,y:10,w:400,h:300});h.add({type:'resize',w:200,h:150});h.add({type:'rotate'});assert.deepEqual(h.size,{w:150,h:200});h.undo();assert.deepEqual(h.size,{w:200,h:150});h.undo();assert.deepEqual(h.size,{w:400,h:300});h.redo();assert.deepEqual(h.size,{w:200,h:150});});
+test('new edit truncates redo branch',()=>{const h=new History(10,20);h.add({type:'rotate'});h.undo();h.add({type:'resize',w:20,h:30});assert.equal(h.canRedo,false);assert.deepEqual(h.size,{w:20,h:30});});
+test('history owns copies of drawing points',()=>{const h=new History(10,20),o={type:'draw',points:[{x:1,y:2}]};h.add(o);o.points[0].x=99;assert.equal(h.current[0].points[0].x,1);});
+test('undo and redo never cross boundaries',()=>{const h=new History(10,20);h.undo();h.redo();assert.equal(h.index,0);h.add({type:'rotate'});h.redo();assert.equal(h.index,1);});
+test('history limit and reset',()=>{const h=new History(10,20);for(let i=0;i<80;i++)h.add({type:'rotate'});assert.throws(()=>h.add({type:'rotate'}),/historyLimit/);h.reset();assert.equal(h.index,0);assert.equal(h.ops.length,0);});
+test('failed committed edit cannot be redone',()=>{const h=new History(10,20);h.add({type:'rotate'});h.add({type:'resize',w:30,h:40});h.rejectLast();assert.deepEqual(h.size,{w:20,h:10});assert.equal(h.canRedo,false);});

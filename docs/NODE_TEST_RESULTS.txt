@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: visible captures physical pixel dimensions without page injection
+ok 1 - visible captures physical pixel dimensions without page injection
+  ---
+  duration_ms: 2.082248
+  type: 'test'
+  ...
+# Subtest: capture modes are exactly visible and full
+ok 2 - capture modes are exactly visible and full
+  ---
+  duration_ms: 0.205784
+  type: 'test'
+  ...
+# Subtest: obsolete and invalid modes reject without capturing or injecting
+ok 3 - obsolete and invalid modes reject without capturing or injecting
+  ---
+  duration_ms: 0.734205
+  type: 'test'
+  ...
+# Subtest: full stitch maps all tiles at DPR 2 and restores source
+ok 4 - full stitch maps all tiles at DPR 2 and restores source
+  ---
+  duration_ms: 1.740142
+  type: 'test'
+  ...
+# Subtest: restore after capture API fails
+ok 5 - restore after capture API fails
+  ---
+  duration_ms: 1.273373
+  type: 'test'
+  ...
+# Subtest: abort changed page dimensions and restore
+ok 6 - abort changed page dimensions and restore
+  ---
+  duration_ms: 0.449855
+  type: 'test'
+  ...
+# Subtest: abort switched active tab, discard tile
+ok 7 - abort switched active tab, discard tile
+  ---
+  duration_ms: 0.335766
+  type: 'test'
+  ...
+# Subtest: cancel after first tile restores page
+ok 8 - cancel after first tile restores page
+  ---
+  duration_ms: 0.305422
+  type: 'test'
+  ...
+# Subtest: protected page returns explicit unavailable error
+ok 9 - protected page returns explicit unavailable error
+  ---
+  duration_ms: 0.45343
+  type: 'test'
+  ...
+# Subtest: native resolution passes unchanged
+ok 10 - native resolution passes unchanged
+  ---
+  duration_ms: 1.899938
+  type: 'test'
+  ...
+# Subtest: size rejected 0 x 1
+ok 11 - size rejected 0 x 1
+  ---
+  duration_ms: 0.492258
+  type: 'test'
+  ...
+# Subtest: size rejected 1.2 x 3
+ok 12 - size rejected 1.2 x 3
+  ---
+  duration_ms: 0.085506
+  type: 'test'
+  ...
+# Subtest: size rejected 30001 x 1
+ok 13 - size rejected 30001 x 1
+  ---
+  duration_ms: 0.067599
+  type: 'test'
+  ...
+# Subtest: size rejected 10000 x 10000
+ok 14 - size rejected 10000 x 10000
+  ---
+  duration_ms: 0.068271
+  type: 'test'
+  ...
+# Subtest: size rejected -5 x 10
+ok 15 - size rejected -5 x 10
+  ---
+  duration_ms: 0.091605
+  type: 'test'
+  ...
+# Subtest: size rejected Infinity x 4
+ok 16 - size rejected Infinity x 4
+  ---
+  duration_ms: 0.065477
+  type: 'test'
+  ...
+# Subtest: tile plan covers page, bottom and right use overlapped scrolling
+ok 17 - tile plan covers page, bottom and right use overlapped scrolling
+  ---
+  duration_ms: 0.273625
+  type: 'test'
+  ...
+# Subtest: large tile count rejects before allocation
+ok 18 - large tile count rejects before allocation
+  ---
+  duration_ms: 0.28448
+  type: 'test'
+  ...
+# Subtest: fractional device pixel ratio maps adjacent tile boundaries without gaps
+ok 19 - fractional device pixel ratio maps adjacent tile boundaries without gaps
+  ---
+  duration_ms: 0.779402
+  type: 'test'
+  ...
+# Subtest: bad scroll position rejects instead of stitching wrong pixels
+ok 20 - bad scroll position rejects instead of stitching wrong pixels
+  ---
+  duration_ms: 0.180337
+  type: 'test'
+  ...
+# Subtest: crop clamps and supports dragging in reverse
+ok 21 - crop clamps and supports dragging in reverse
+  ---
+  duration_ms: 0.356998
+  type: 'test'
+  ...
+# Subtest: zoomed pointer maps to original pixels
+ok 22 - zoomed pointer maps to original pixels
+  ---
+  duration_ms: 0.168429
+  type: 'test'
+  ...
+# Subtest: tall PDF slices are contiguous
+ok 23 - tall PDF slices are contiguous
+  ---
+  duration_ms: 0.231792
+  type: 'test'
+  ...
+# Subtest: wide PDF fits one landscape page
+ok 24 - wide PDF fits one landscape page
+  ---
+  duration_ms: 0.076903
+  type: 'test'
+  ...
+# Subtest: absurd PDF page count fails safely
+ok 25 - absurd PDF page count fails safely
+  ---
+  duration_ms: 1.446929
+  type: 'test'
+  ...
+# Subtest: crop resize rotate and undo redo restore dimensions
+ok 26 - crop resize rotate and undo redo restore dimensions
+  ---
+  duration_ms: 2.616167
+  type: 'test'
+  ...
+# Subtest: new edit truncates redo branch
+ok 27 - new edit truncates redo branch
+  ---
+  duration_ms: 0.199545
+  type: 'test'
+  ...
+# Subtest: history owns copies of drawing points
+ok 28 - history owns copies of drawing points
+  ---
+  duration_ms: 0.166286
+  type: 'test'
+  ...
+# Subtest: undo and redo never cross boundaries
+ok 29 - undo and redo never cross boundaries
+  ---
+  duration_ms: 0.306132
+  type: 'test'
+  ...
+# Subtest: history limit and reset
+ok 30 - history limit and reset
+  ---
+  duration_ms: 0.583372
+  type: 'test'
+  ...
+# Subtest: failed committed edit cannot be redone
+ok 31 - failed committed edit cannot be redone
+  ---
+  duration_ms: 0.284651
+  type: 'test'
+  ...
+# Subtest: MV3 permissions are explicit and minimal
+ok 32 - MV3 permissions are explicit and minimal
+  ---
+  duration_ms: 1.404797
+  type: 'test'
+  ...
+# Subtest: runtime manifest files and icons exist
+ok 33 - runtime manifest files and icons exist
+  ---
+  duration_ms: 0.438077
+  type: 'test'
+  ...
+# Subtest: packaged icons have the expected pixel sizes
+ok 34 - packaged icons have the expected pixel sizes
+  ---
+  duration_ms: 0.524225
+  type: 'test'
+  ...
+# Subtest: English and Arabic dictionary keys match
+ok 35 - English and Arabic dictionary keys match
+  ---
+  duration_ms: 0.256719
+  type: 'test'
+  ...
+# Subtest: HTML uses only local scripts and styles
+ok 36 - HTML uses only local scripts and styles
+  ---
+  duration_ms: 0.581841
+  type: 'test'
+  ...
+# Subtest: PDF offsets address exact object locations and count
+ok 37 - PDF offsets address exact object locations and count
+  ---
+  duration_ms: 1.495731
+  type: 'test'
+  ...
+# Subtest: popup exposes exactly two actions and editor retains crop
+ok 38 - popup exposes exactly two actions and editor retains crop
+  ---
+  duration_ms: 0.298391
+  type: 'test'
+  ...
+# Subtest: 0.1.5 version is consistent across manifest, package and popup
+ok 39 - 0.1.5 version is consistent across manifest, package and popup
+  ---
+  duration_ms: 0.75122
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 139.012816

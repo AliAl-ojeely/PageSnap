@@ -1,0 +1,46 @@
+[PASS] demo image has native viewport size
+[PASS] actual page restores scroll and exact style priority
+[PASS] popup two modes in English
+[PASS] popup version
+[PASS] popup switches RTL
+[PASS] popup two modes in Arabic
+[PASS] English popup width 410 and no horizontal overflow
+[PASS] English header and full language label fit
+[PASS] English rounded shell and cards
+[PASS] English cards and footer fit
+[PASS] Arabic popup width 410 and no horizontal overflow
+[PASS] Arabic header and full language label fit
+[PASS] Arabic rounded shell and cards
+[PASS] Arabic cards and footer fit
+[PASS] initial small sizing viewport does not shrink intrinsic popup width
+[PASS] popup dispatches visible
+[PASS] both buttons disabled while busy
+[PASS] progress visible during visible
+[PASS] cancel dispatches request
+[PASS] buttons restored after visible cancellation
+[PASS] popup dispatches full
+[PASS] both buttons disabled while busy
+[PASS] progress visible during full
+[PASS] cancel dispatches request
+[PASS] buttons restored after full cancellation
+[PASS] editor loads captured PNG via simulated storage
+[PASS] crop selection enables apply
+[PASS] crop changes physical dimensions
+[PASS] undo restores original dimensions
+[PASS] redo restores crop
+[PASS] rotation swaps native dimensions
+[PASS] resize applies ratio
+[PASS] rectangle edits actual canvas pixels
+[PASS] arrow changes pixels
+[PASS] draw changes pixels
+[PASS] blur changes pixels
+[PASS] text draws to canvas
+[PASS] editor RTL preserves dimensions and undo history
+[PASS] PNG download decodes at edited dimensions
+[PASS] JPG download decodes at edited dimensions
+[PASS] WEBP download decodes at edited dimensions
+[PASS] PDF download has valid header and EOF
+[PASS] tall PDF generated with multiple pages
+[PASS] reset restores original
+[PASS] no JavaScript page errors
+[SUMMARY] 45 browser checks passed
